@@ -53,11 +53,11 @@ services:
       retries: 3
     networks:
       - webdesignacademyNetwork
-      - network
+      - edge
 
 networks:
-  network:
-    name: kristyna-dev
-    external: true
+  # Shared only with base nginx (PROJECT_EDGE_NETWORK_WebDesignAcademy in dexter.conf), not kristyna-dev
+  edge:
+    name: webdesignacademy-edge
   webdesignacademyNetwork:
     name: webdesignacademyNetwork
