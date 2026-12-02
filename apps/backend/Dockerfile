@@ -24,6 +24,11 @@ COPY --from=deps /runtime/node_modules ./node_modules
 COPY --from=deps /runtime/src ./src
 RUN mkdir -p storage lessons
 
+# npm/npx/corepack are not needed at runtime; npm bundles its own dependencies
+# (e.g. cross-spawn CVE-2026-137199), which would otherwise show up in image scans
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+    /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
+
 ENV NODE_ENV=production
 ENV PORT=3000
 
