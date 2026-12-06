@@ -27,7 +27,7 @@
   "dependencies": {
     "@wda/ui-styles": "workspace:*",
     "css-tree": "^3.2.1",
-    "dompurify": "^3.4.18"
+    "dompurify": "^3.5.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.0",
